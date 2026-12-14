@@ -1,0 +1,19 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Filme {
+  id         Int      @id @default(autoincrement())
+  nome       String   @db.VarChar(100)
+  sinopse    String   @db.Text
+  diretor    String   @db.VarChar(100)
+  lancamento DateTime @db.Date
+
+  @@map("tbl_filmesflix")
+}
